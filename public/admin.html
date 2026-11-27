@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinician Portal | Swarnashree Homoeopathy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-emblem" aria-hidden="true">✦</span>
+        <span class="brand-text">
+          <strong>Swarnashree</strong>
+          <small>Clinician Portal • Dr. Pooja Gadekar</small>
+        </span>
+      </a>
+      <div class="header-controls">
+        <a href="index.html" class="btn-ghost btn-sm">Public Site</a>
+        <button type="button" id="logoutBtn" class="btn-solid btn-sm hidden">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <!-- Login View -->
+      <section id="loginSection" class="admin-login-box">
+        <span class="kicker">Clinical Ledger Access</span>
+        <h1 style="font-size: 2.1rem; margin-bottom: 0.4rem;">Clinician Sign In</h1>
+        <p style="font-size: 0.9rem; color: var(--ink-secondary); margin-bottom: 1.5rem;">
+          Access patient consultation requests, clinical notes, and status updates.
+        </p>
+
+        <form id="adminLoginForm">
+          <div class="field-group">
+            <label for="adminUser">Username</label>
+            <input type="text" id="adminUser" required autocomplete="username" placeholder="drpooja" />
+          </div>
+          <div class="field-group">
+            <label for="adminPass">Password</label>
+            <input type="password" id="adminPass" required autocomplete="current-password" placeholder="••••••••" />
+          </div>
+          <p id="loginError" class="form-feedback hidden"></p>
+          <button type="submit" class="btn-solid btn-block">Enter Portal</button>
+        </form>
+      </section>
+
+      <!-- Authenticated Dashboard -->
+      <section id="dashboardSection" class="hidden">
+        <div class="admin-metrics">
+          <div class="admin-stat">
+            <span>Total Requests</span>
+            <strong id="statTotal">0</strong>
+          </div>
+          <div class="admin-stat">
+            <span>Pending Review</span>
+            <strong id="statPending" style="color: var(--accent-gold);">0</strong>
+          </div>
+          <div class="admin-stat">
+            <span>Confirmed</span>
+            <strong id="statConfirmed" style="color: var(--accent-sage);">0</strong>
+          </div>
+          <div class="admin-stat">
+            <span>Completed</span>
+            <strong id="statCompleted">0</strong>
+          </div>
+        </div>
+
+        <div class="admin-toolbar">
+          <input type="search" id="searchInput" placeholder="Search patient, phone, city, or SH reference ID..." />
+          <select id="statusFilter">
+            <option value="All">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+          <button type="button" id="exportCsvBtn" class="btn-ghost btn-sm">Export CSV</button>
+          <button type="button" id="refreshBtn" class="btn-solid btn-sm">Refresh</button>
+        </div>
+
+        <div class="ledger-card">
+          <div class="ledger-scroll">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Patient</th>
+                  <th>Consultation</th>
+                  <th>Presenting Concern</th>
+                  <th>Clinical Notes</th>
+                  <th>Status & Actions</th>
+                </tr>
+              </thead>
+              <tbody id="appointmentsBody">
+                <tr><td colspan="6" style="text-align:center; padding: 2rem;">Loading ledger...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const loginSection = document.getElementById("loginSection");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const adminLoginForm = document.getElementById("adminLoginForm");
+    const loginError = document.getElementById("loginError");
+    const appointmentsBody = document.getElementById("appointmentsBody");
+    const searchInput = document.getElementById("searchInput");
+    const statusFilter = document.getElementById("statusFilter");
+
+    let authToken = localStorage.getItem("sh_admin_token") || "";
+    let loadedAppointments = [];
+
+    function syncView() {
+      const authed = Boolean(authToken);
+      loginSection.classList.toggle("hidden", authed);
+      dashboardSection.classList.toggle("hidden", !authed);
+      logoutBtn.classList.toggle("hidden", !authed);
+      if (authed) {
+        fetchAppointments();
+      }
+    }
+
+    adminLoginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.classList.add("hidden");
+      const username = document.getElementById("adminUser").value.trim();
+      const password = document.getElementById("adminPass").value;
+
+      try {
+        const res = await fetch("/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Authentication failed.");
+        authToken = data.token;
+        localStorage.setItem("sh_admin_token", authToken);
+        syncView();
+      } catch (err) {
+        loginError.textContent = err.message;
+        loginError.classList.remove("hidden");
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      authToken = "";
+      localStorage.removeItem("sh_admin_token");
+      syncView();
+    });
+
+    async function fetchAppointments() {
+      try {
+        const params = new URLSearchParams({
+          status: statusFilter.value,
+          search: searchInput.value,
+        });
+        const res = await fetch(`/api/admin/appointments?${params.toString()}`, {
+          headers: { Authorization: `Bearer ${authToken}` },
+        });
+        if (res.status === 401) {
+          logoutBtn.click();
+          return;
+        }
+        const data = await res.json();
+        loadedAppointments = data.appointments || [];
+        renderStats(data.stats);
+        renderTable(loadedAppointments);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function renderStats(stats) {
+      if (!stats) return;
+      document.getElementById("statTotal").textContent = stats.total || 0;
+      document.getElementById("statPending").textContent = stats.pending || 0;
+      document.getElementById("statConfirmed").textContent = stats.confirmed || 0;
+      document.getElementById("statCompleted").textContent = stats.completed || 0;
+    }
+
+    function renderTable(rows) {
+      if (!rows.length) {
+        appointmentsBody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 2rem;">No matching records found.</td></tr>`;
+        return;
+      }
+
+      appointmentsBody.innerHTML = rows
+        .map(
+          (item) => `
+          <tr>
+            <td>
+              <strong>${escapeHtml(item.booking_ref)}</strong><br/>
+              <small style="color:var(--ink-muted);">${new Date(item.created_at).toLocaleDateString()}</small>
+            </td>
+            <td>
+              <strong>${escapeHtml(item.patient_name)}</strong><br/>
+              <small>${item.age} yrs • ${escapeHtml(item.gender)}</small><br/>
+              <a href="tel:${escapeHtml(item.phone)}" style="color:var(--accent-sage); font-weight:600; text-decoration:none;">${escapeHtml(item.phone)}</a>
+            </td>
+            <td>
+              <span class="mode-chip">${escapeHtml(item.consult_mode)}</span><br/>
+              <small>${escapeHtml(item.city || "—")}</small>
+              ${item.preferred_date ? `<br/><small style="color:var(--ink-muted);">Date: ${escapeHtml(item.preferred_date)}</small>` : ""}
+            </td>
+            <td style="max-width: 240px;">${escapeHtml(item.concern)}</td>
+            <td>
+              <textarea id="notes-${item.id}" rows="2" placeholder="Add follow-up or remedy notes...">${escapeHtml(item.doctor_notes || "")}</textarea>
+            </td>
+            <td>
+              <select id="status-${item.id}" style="margin-bottom: 0.45rem;">
+                <option value="Pending" ${item.status === "Pending" ? "selected" : ""}>Pending</option>
+                <option value="Confirmed" ${item.status === "Confirmed" ? "selected" : ""}>Confirmed</option>
+                <option value="Completed" ${item.status === "Completed" ? "selected" : ""}>Completed</option>
+                <option value="Cancelled" ${item.status === "Cancelled" ? "selected" : ""}>Cancelled</option>
+              </select>
+              <div style="display:flex; gap:0.4rem;">
+                <button type="button" class="btn-solid btn-xs" onclick="saveRecord(${item.id})">Save</button>
+                <button type="button" class="btn-ghost btn-xs" onclick="deleteRecord(${item.id})">Remove</button>
+              </div>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    async function saveRecord(id) {
+      const status = document.getElementById(`status-${id}`).value;
+      const doctor_notes = document.getElementById(`notes-${id}`).value;
+      const res = await fetch(`/api/admin/appointments/${id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+        body: JSON.stringify({ status, doctor_notes }),
+      });
+      if (res.ok) {
+        fetchAppointments();
+      }
+    }
+
+    async function deleteRecord(id) {
+      if (!confirm("Permanently remove this appointment record?")) return;
+      const res = await fetch(`/api/admin/appointments/${id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${authToken}` },
+      });
+      if (res.ok) {
+        fetchAppointments();
+      }
+    }
+
+    document.getElementById("refreshBtn").addEventListener("click", fetchAppointments);
+    statusFilter.addEventListener("change", fetchAppointments);
+    searchInput.addEventListener("input", fetchAppointments);
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      if (!loadedAppointments.length) return;
+      const headers = [
+        "BookingRef",
+        "PatientName",
+        "Age",
+        "Gender",
+        "Phone",
+        "City",
+        "ConsultMode",
+        "PreferredDate",
+        "Concern",
+        "Status",
+        "DoctorNotes",
+        "CreatedAt",
+      ];
+      const csvLines = [
+        headers.join(","),
+        ...loadedAppointments.map((r) =>
+          [
+            r.booking_ref,
+            r.patient_name,
+            r.age,
+            r.gender,
+            r.phone,
+            r.city,
+            r.consult_mode,
+            r.preferred_date,
+            r.concern,
+            r.status,
+            r.doctor_notes,
+            r.created_at,
+          ]
+            .map((v) => `"${String(v || "").replace(/"/g, '""')}"`)
+            .join(",")
+        ),
+      ];
+      const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Swarnashree_Ledger_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    syncView();
+  </script>
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swarnashree Homoeopathy | Dr. Pooja Gadekar (B.H.M.S., M.D.)</title>
+  <meta name="description" content="Swarnashree Homoeopathy by Dr. Pooja Gadekar (B.H.M.S., M.D. Homoeopathy). Individualized, natural homeopathic care for chronic and acute health—in-clinic and online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="top-progress" id="topProgress" aria-hidden="true"></div>
+
+  <!-- Navigation Bar (Transparent-to-Solid on Scroll) -->
+  <header class="navbar is-hero" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-crest" aria-hidden="true">✦</span>
+        <span class="brand-copy">
+          <strong data-en="Swarnashree Homoeopathy" data-mr="स्वर्णश्री होमीओपॅथी">Swarnashree Homoeopathy</strong>
+          <small data-en="Dr. Pooja Gadekar • B.H.M.S., M.D." data-mr="डॉ. पूजा गाडेकर • B.H.M.S., M.D.">Dr. Pooja Gadekar • B.H.M.S., M.D.</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="#about" data-en="About" data-mr="क्लिनिकबद्दल">About</a>
+        <a href="#doctor" data-en="Doctor" data-mr="डॉक्टर">Doctor</a>
+        <a href="#services" data-en="Treatments" data-mr="उपचार">Treatments</a>
+        <a href="#approach" data-en="Approach" data-mr="दृष्टिकोन">Approach</a>
+        <a href="#faq" data-en="FAQ" data-mr="प्रश्नोत्तरे">FAQ</a>
+        <a href="#contact" data-en="Contact" data-mr="संपर्क">Contact</a>
+        <a href="admin.html" class="nav-portal" data-en="Clinician Portal" data-mr="डॉक्टर पोर्टल">Clinician Portal</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" id="langToggle" class="lang-btn" aria-label="Switch Language">मराठी</button>
+        <button type="button" id="menuToggle" class="menu-btn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Full-Screen Cinematic Hero with 3D Botanical & Glass Composition -->
+    <section id="hero" class="hero-section">
+      <div class="hero-parallax-layer" id="heroParallax" aria-hidden="true"></div>
+      <div class="ambient-orb orb-one" aria-hidden="true"></div>
+      <div class="ambient-orb orb-two" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-en="Natural • Personalised • Constitutional Homoeopathy" data-mr="नैसर्गिक • वैयक्तिक • संपूर्ण होमिओपॅथिक उपचार">
+              Natural • Personalised • Constitutional Homoeopathy
+            </span>
+          </div>
+
+          <h1 class="hero-headline"
+              data-en="Natural, <em>personalised</em> homoeopathic care crafted around you."
+              data-mr="तुमच्या प्रकृतीसाठी <em>वैयक्तिक</em> आणि नैसर्गिक होमिओपॅथिक उपचार.">
+            Natural, <em>personalised</em> homoeopathic care crafted around you.
+          </h1>
+
+          <p class="hero-sub"
+             data-en="Swarnashree Homoeopathy blends classical homeopathic science with unhurried individual attention under Dr. Pooja Gadekar (B.H.M.S., M.D. Homoeopathy)—available in-clinic and online."
+             data-mr="डॉ. पूजा गाडेकर (B.H.M.S., M.D. Homoeopathy) यांच्या मार्गदर्शनाखाली स्वर्णश्री होमीओपॅथीमध्ये प्रत्येक रुग्णाचा सखोल अभ्यास करून सौम्य व प्रभावी उपचार दिले जातात.">
+            Swarnashree Homoeopathy blends classical homeopathic science with unhurried individual attention under Dr. Pooja Gadekar (B.H.M.S., M.D. Homoeopathy)—available in-clinic and online.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#booking" class="btn btn-gold magnetic-btn" data-en="Book an Appointment" data-mr="अपॉइंटमेंट बुक करा">
+              Book an Appointment
+            </a>
+            <a href="#services" class="btn btn-glass magnetic-btn" data-en="Explore Our Treatments" data-mr="उपचार क्षेत्रे पहा">
+              Explore Our Treatments
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Botanical & Glass Showcase -->
+        <div class="hero-3d-stage" id="hero3dStage" aria-label="Botanical Homeopathy Showcase">
+          <div class="botanical-3d-card" id="botanicalCard">
+            <div class="glass-shine" aria-hidden="true"></div>
+            <div class="card-top-meta">
+              <span data-en="MATERIA MEDICA &amp; BOTANY" data-mr="वनस्पती व शास्त्रीय आधार">MATERIA MEDICA &amp; BOTANY</span>
+              <span class="gold-tag">3D SPECIMEN</span>
+            </div>
+
+            <div class="specimen-visual">
+              <img
+                src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=900&q=80"
+                alt="Fresh green botanical leaves representing natural homeopathic remedies"
+                class="specimen-img"
+                loading="eager"
+              />
+              <div class="floating-glass-badge badge-top">
+                <span class="badge-icon">🌿</span>
+                <div>
+                  <strong data-en="Botanical Origin" data-mr="नैसर्गिक वनस्पती">Botanical Origin</strong>
+                  <small data-en="Gentle &amp; Side-Effect Free" data-mr="सौम्य व दुष्परिणामविरहित">Gentle &amp; Side-Effect Free</small>
+                </div>
+              </div>
+              <div class="floating-glass-badge badge-bottom">
+                <span class="badge-icon">✦</span>
+                <div>
+                  <strong data-en="Individualised Care" data-mr="वैयक्तिक उपचार">Individualised Care</strong>
+                  <small data-en="Clinic &amp; Online Consults" data-mr="क्लिनिक व ऑनलाईन सल्ला">Clinic &amp; Online Consults</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-bottom-caption">
+              <p data-en="Every remedy is selected after studying physical symptoms, emotional balance, and personal history."
+                 data-mr="शारीरिक लक्षणे, मानसिक संतुलन आणि पूर्वइतिहास यांचा सखोल अभ्यास करून औषध निवडले जाते.">
+                Every remedy is selected after studying physical symptoms, emotional balance, and personal history.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About the Clinic -->
+    <section id="about" class="section section-ivory">
+      <div class="container about-grid">
+        <div class="about-media anim-card">
+          <img
+            src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=900&q=80"
+            alt="Calm natural wellness environment inspired by Swarnashree Homoeopathy"
+            class="editorial-photo"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="about-content anim-card">
+          <span class="section-kicker" data-en="About Swarnashree Homoeopathy" data-mr="स्वर्णश्री होमीओपॅथीबद्दल">
+            About Swarnashree Homoeopathy
+          </span>
+          <h2 class="section-title"
+              data-en="A serene sanctuary for thoughtful, root-cause healing."
+              data-mr="मूळ कारणांचे निवारण करणाऱ्या शांत व विश्वासार्ह उपचारांचे केंद्र.">
+            A serene sanctuary for thoughtful, root-cause healing.
+          </h2>
+          <p class="section-text"
+             data-en="Swarnashree Homoeopathy is dedicated to providing calm, ethical, and deeply personalised homeopathic care. Rather than masking surface symptoms temporarily, we focus on understanding the complete individual so the body can recover naturally and sustainably."
+             data-mr="स्वर्णश्री होमीओपॅथीमध्ये रुग्णांना शांत, प्रामाणिक आणि सखोल वैयक्तिक होमिओपॅथिक उपचार दिले जातात. केवळ तात्पुरती लक्षणे दाबण्याऐवजी रुग्णाच्या संपूर्ण प्रकृतीचा अभ्यास करून दीर्घकालीन आरोग्य सुधारण्यावर भर दिला जातो.">
+            Swarnashree Homoeopathy is dedicated to providing calm, ethical, and deeply personalised homeopathic care. Rather than masking surface symptoms temporarily, we focus on understanding the complete individual so the body can recover naturally and sustainably.
+          </p>
+
+          <div class="about-highlights">
+            <div class="highlight-box">
+              <strong data-en="Root-Cause Focus" data-mr="मूळ कारणावर लक्ष">Root-Cause Focus</strong>
+              <span data-en="Addresses underlying triggers and recurring patterns" data-mr="पुन्हा होणाऱ्या तक्रारींच्या मूळ कारणांचा शोध">Addresses underlying triggers and recurring patterns</span>
+            </div>
+            <div class="highlight-box">
+              <strong data-en="Online &amp; In-Clinic" data-mr="ऑनलाईन व क्लिनिक">Online &amp; In-Clinic</strong>
+              <span data-en="Accessible care whether you visit in person or connect remotely" data-mr="प्रत्यक्ष क्लिनिक भेट किंवा घरबसल्या ऑनलाईन सल्ला">Accessible care whether you visit in person or connect remotely</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Meet Our Qualified Doctor -->
+    <section id="doctor" class="section section-forest">
+      <div class="container doctor-grid">
+        <div class="doctor-profile-card anim-card">
+          <div class="doctor-badge-row">
+            <span class="gold-pill" data-en="QUALIFIED HOMEOPATHIC PHYSICIAN" data-mr="पात्र होमिओपॅथिक तज्ज्ञ">
+              QUALIFIED HOMEOPATHIC PHYSICIAN
+            </span>
+          </div>
+          <h2 class="doctor-name" data-en="Dr. Pooja Gadekar" data-mr="डॉ. पूजा गाडेकर">Dr. Pooja Gadekar</h2>
+          <p class="doctor-degree">B.H.M.S., M.D. (Homoeopathy)</p>
+          <p class="doctor-role" data-en="Founder &amp; Consulting Physician, Swarnashree Homoeopathy" data-mr="संस्थापक व मुख्य सल्लागार, स्वर्णश्री होमीओपॅथी">
+            Founder &amp; Consulting Physician, Swarnashree Homoeopathy
+          </p>
+
+          <p class="doctor-bio"
+             data-en="With postgraduate specialisation (M.D. in Homoeopathy), Dr. Pooja Gadekar approaches every patient with clinical clarity, empathy, and patience—taking time to listen to full health histories across chronic, hormonal, skin, respiratory, and paediatric concerns."
+             data-mr="होमिओपॅथीमधील पदव्युत्तर (M.D.) पात्रतेसह डॉ. पूजा गाडेकर प्रत्येक रुग्णाला आपुलकीने आणि सखोल वैद्यकीय दृष्टिकोनातून वेळ देतात. जुनाट आजार, हार्मोनल तक्रारी, त्वचा, श्वसन आणि बालरोग यांमध्ये त्या वैयक्तिक उपचार देतात.">
+            With postgraduate specialisation (M.D. in Homoeopathy), Dr. Pooja Gadekar approaches every patient with clinical clarity, empathy, and patience—taking time to listen to full health histories across chronic, hormonal, skin, respiratory, and paediatric concerns.
+          </p>
+
+          <div class="doctor-tags">
+            <span data-en="Constitutional Case-Taking" data-mr="सखोल केस हिस्ट्री">Constitutional Case-Taking</span>
+            <span data-en="Chronic &amp; Lifestyle Care" data-mr="जुनाट व जीवनशैली विकार">Chronic &amp; Lifestyle Care</span>
+            <span data-en="Online Tele-Consultation" data-mr="ऑनलाईन सल्ला">Online Tele-Consultation</span>
+          </div>
+        </div>
+
+        <div class="doctor-visual-panel anim-card">
+          <img
+            src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80"
+            alt="Modern healthcare consultation and patient-centered clinical care"
+            class="editorial-photo"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Homoeopathy Services and Treatment Areas -->
+    <section id="services" class="section section-ivory">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-kicker" data-en="Clinical Services &amp; Treatment Areas" data-mr="उपचार सेवा व क्षेत्रे">
+            Clinical Services &amp; Treatment Areas
+          </span>
+          <h2 class="section-title"
+              data-en="Personalised homeopathic care across key health areas."
+              data-mr="प्रमुख आरोग्य क्षेत्रांमध्ये वैयक्तिक होमिओपॅथिक उपचार.">
+            Personalised homeopathic care across key health areas.
+          </h2>
+          <p class="section-text centered-text"
+             data-en="Hover over any specialty card to experience subtle depth, or book directly for an in-clinic or online consultation."
+             data-mr="प्रत्येक उपचार क्षेत्राची माहिती पहा आणि क्लिनिक किंवा ऑनलाईन सल्ल्यासाठी अपॉइंटमेंट बुक करा.">
+            Hover over any specialty card to experience subtle depth, or book directly for an in-clinic or online consultation.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card tilt-card anim-card">
+            <span class="service-num">01</span>
+            <h3 data-en="Skin &amp; Hair Disorders" data-mr="त्वचा आणि केसांचे विकार">Skin &amp; Hair Disorders</h3>
+            <p data-en="Acne, eczema, psoriasis, chronic urticaria, fungal skin issues, hair fall, and dandruff."
+               data-mr="मुरूम, एक्झिमा, सोरायसिस, अंगावर पित्त, बुरशीजन्य तक्रारी, केस गळणे आणि कोंडा.">
+              Acne, eczema, psoriasis, chronic urticaria, fungal skin issues, hair fall, and dandruff.
+            </p>
+          </article>
+
+          <article class="service-card tilt-card anim-card">
+            <span class="service-num">02</span>
+            <h3 data-en="Respiratory &amp; Allergies" data-mr="श्वसन आणि ॲलर्जी विकार">Respiratory &amp; Allergies</h3>
+            <p data-en="Allergic rhinitis, sinusitis, bronchial asthma support, recurrent colds, and chronic cough."
+               data-mr="सर्दी-पडसे ॲलर्जी, सायनुसायटिस, दमा आधार, वारंवार सर्दी आणि जुनाट खोकला.">
+              Allergic rhinitis, sinusitis, bronchial asthma support, recurrent colds, and chronic cough.
+            </p>
+          </article>
+
+          <article class="service-card tilt-card anim-card">
+            <span class="service-num">03</span>
+            <h3 data-en="Women's Health &amp; PCOD" data-mr="स्त्रियांचे आरोग्य व PCOD">Women's Health &amp; PCOD</h3>
+            <p data-en="PCOD/PCOS care, irregular menstrual cycles, hormonal balance, thyroid support, and menopausal care."
+               data-mr="PCOD/PCOS उपचार, अनियमित मासिक पाळी, हार्मोनल समतोल, थायरॉईड आणि रजोनिवृत्ती तक्रारी.">
+              PCOD/PCOS care, irregular menstrual cycles, hormonal balance, thyroid support, and menopausal care.
+            </p>
+          </article>
+
+          <article class="service-card tilt-card anim-card">
+            <span class="service-num">04</span>
+            <h3 data-en="Child Health &amp; Immunity" data-mr="बालरोग व रोगप्रतिकारशक्ती">Child Health &amp; Immunity</h3>
+            <p data-en="Recurrent throat and cold infections, low appetite, teething discomfort, and natural immunity support."
+               data-mr="वारंवार घसादुखी व सर्दी, भूक कमी लागणे, दात येतानाचा त्रास आणि रोगप्रतिकारशक्ती वाढ.">
+              Recurrent throat and cold infections, low appetite, teething discomfort, and natural immunity support.
+            </p>
+          </article>
+
+          <article class="service-card tilt-card anim-card">
+            <span class="service-num">05</span>
+            <h3 data-en="Joints, Migraine &amp; Digestion" data-mr="सांधेदुखी, मायग्रेन व पचन">Joints, Migraine &amp; Digestion</h3>
+            <p data-en="Joint stiffness, back and neck discomfort, recurring migraine/headaches, acidity, and bowel concerns."
+               data-mr="सांधेदुखी, कंबर व मानदुखी, मायग्रेन/डोकेदुखी, आम्लपित्त आणि पचनाचे विकार.">
+              Joint stiffness, back and neck discomfort, recurring migraine/headaches, acidity, and bowel concerns.
+            </p>
+          </article>
+
+          <article class="service-card tilt-card anim-card">
+            <span class="service-num">06</span>
+            <h3 data-en="Stress, Sleep &amp; Emotional Balance" data-mr="ताणतणाव, झोप व मानसिक संतुलन">Stress, Sleep &amp; Emotional Balance</h3>
+            <p data-en="Support for work stress, anxiety, restlessness, burnout, and disturbed sleep patterns."
+               data-mr="मानसिक ताण, चिंता, अस्वस्थता, थकवा आणि झोप न लागण्याच्या तक्रारींवर आधार.">
+              Support for work stress, anxiety, restlessness, burnout, and disturbed sleep patterns.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Our Approach to Personalised Care -->
+    <section id="approach" class="section section-sage">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-kicker" data-en="Our Approach to Personalised Care" data-mr="वैयक्तिक उपचारांची पद्धत">
+            Our Approach to Personalised Care
+          </span>
+          <h2 class="section-title"
+              data-en="How every consultation is tailored to your constitution."
+              data-mr="प्रत्येक सल्ला तुमच्या प्रकृतीनुसार कसा आकार घेतो.">
+            How every consultation is tailored to your constitution.
+          </h2>
+        </div>
+
+        <div class="approach-grid">
+          <div class="approach-step anim-card">
+            <span class="step-tag">STEP 01</span>
+            <h3 data-en="Deep Case Understanding" data-mr="सखोल केस समजून घेणे">Deep Case Understanding</h3>
+            <p data-en="We review your primary symptoms alongside sleep, triggers, daily routine, and medical history."
+               data-mr="मुख्य तक्रारींसोबतच झोप, त्रास वाढण्याची कारणे, दिनक्रम आणि पूर्वइतिहास समजून घेतला जातो.">
+              We review your primary symptoms alongside sleep, triggers, daily routine, and medical history.
+            </p>
+          </div>
+
+          <div class="approach-step anim-card">
+            <span class="step-tag">STEP 02</span>
+            <h3 data-en="Individualised Remedy Selection" data-mr="वैयक्तिक औषध निवड">Individualised Remedy Selection</h3>
+            <p data-en="Two people with similar diagnoses may receive different remedies tailored to their unique response."
+               data-mr="समान आजार असलेल्या दोन व्यक्तींना त्यांच्या प्रकृतीनुसार वेगवेगळी अचूक औषधे दिली जाऊ शकतात.">
+              Two people with similar diagnoses may receive different remedies tailored to their unique response.
+            </p>
+          </div>
+
+          <div class="approach-step anim-card">
+            <span class="step-tag">STEP 03</span>
+            <h3 data-en="Structured Follow-Up &amp; Guidance" data-mr="नियमित फॉलो-अप व मार्गदर्शन">Structured Follow-Up &amp; Guidance</h3>
+            <p data-en="Periodic reviews monitor progress, refine potency/dosage as needed, and support long-term stability."
+               data-mr="नियमित फॉलो-अपद्वारे प्रगतीचा आढावा घेऊन औषधांचे नियोजन अचूक केले जाते.">
+              Periodic reviews monitor progress, refine potency/dosage as needed, and support long-term stability.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Why Choose Our Clinic -->
+    <section class="section section-ivory">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-kicker" data-en="Why Choose Our Clinic" data-mr="आमचे क्लिनिक का निवडावे?">
+            Why Choose Our Clinic
+          </span>
+          <h2 class="section-title"
+              data-en="Thoughtful standards built around trust and clarity."
+              data-mr="विश्वास आणि स्पष्टतेवर आधारित उपचार मानके.">
+            Thoughtful standards built around trust and clarity.
+          </h2>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card anim-card">
+            <span class="why-icon" aria-hidden="true">✦</span>
+            <h3 data-en="M.D. Level Clinical Expertise" data-mr="M.D. पदव्युत्तर वैद्यकीय मार्गदर्शन">M.D. Level Clinical Expertise</h3>
+            <p data-en="Guided by Dr. Pooja Gadekar (B.H.M.S., M.D. Homoeopathy) with structured case analysis."
+               data-mr="डॉ. पूजा गाडेकर (B.H.M.S., M.D. Homoeopathy) यांच्या सखोल वैद्यकीय मार्गदर्शनाखाली उपचार.">
+              Guided by Dr. Pooja Gadekar (B.H.M.S., M.D. Homoeopathy) with structured case analysis.
+            </p>
+          </div>
+
+          <div class="why-card anim-card">
+            <span class="why-icon" aria-hidden="true">🌿</span>
+            <h3 data-en="Gentle, Side-Effect-Free Care" data-mr="सौम्य व दुष्परिणामविरहित उपचार">Gentle, Side-Effect-Free Care</h3>
+            <p data-en="Safe for infants, children, women, and senior citizens without harsh chemical burden."
+               data-mr="लहान मुले, महिला आणि ज्येष्ठांसाठी सुरक्षित व सौम्य होमिओपॅथिक उपचार.">
+              Safe for infants, children, women, and senior citizens without harsh chemical burden.
+            </p>
+          </div>
+
+          <div class="why-card anim-card">
+            <span class="why-icon" aria-hidden="true">🌐</span>
+            <h3 data-en="Bilingual &amp; Remote Friendly" data-mr="मराठी व इंग्रजी + ऑनलाईन सोय">Bilingual &amp; Remote Friendly</h3>
+            <p data-en="Comfortable communication in English or Marathi, with online consultations and booking tracking."
+               data-mr="मराठी आणि इंग्रजीतून सहज संवाद तसेच ऑनलाईन सल्ला आणि अपॉइंटमेंट नोंदणी सुविधा.">
+              Comfortable communication in English or Marathi, with online consultations and booking tracking.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Patient Care Notes / Genuine Feedback Notice (No Fake Testimonials) -->
+    <section class="section section-cream">
+      <div class="container care-promise-box anim-card">
+        <span class="section-kicker" data-en="Patient Feedback &amp; Transparency" data-mr="रुग्ण अनुभव व पारदर्शकता">
+          Patient Feedback &amp; Transparency
+        </span>
+        <h2 class="section-title"
+            data-en="Authentic care records—zero fabricated testimonials."
+            data-mr="सत्यता आणि विश्वास—कोणतीही खोटी प्रशंसापत्रे नाहीत.">
+          Authentic care records—zero fabricated testimonials.
+        </h2>
+        <p class="section-text centered-text"
+           data-en="We never publish invented reviews or fictional patient stories. Every appointment submitted through Swarnashree Homoeopathy is recorded in our clinical system so Dr. Pooja Gadekar can review each case directly with the patient."
+           data-mr="आम्ही कोणतेही काल्पनिक किंवा बनावट रुग्ण अनुभव प्रसिद्ध करत नाही. येथे नोंदवलेली प्रत्येक अपॉइंटमेंट थेट आमच्या प्रणालीत जतन होते आणि डॉ. पूजा गाडेकर रुग्णाशी प्रत्यक्ष संवाद साधून पुढील मार्गदर्शन देतात.">
+          We never publish invented reviews or fictional patient stories. Every appointment submitted through Swarnashree Homoeopathy is recorded in our clinical system so Dr. Pooja Gadekar can review each case directly with the patient.
+        </p>
+      </div>
+    </section>
+
+    <!-- 8. Frequently Asked Questions -->
+    <section id="faq" class="section section-ivory">
+      <div class="container faq-container">
+        <div class="section-header-center">
+          <span class="section-kicker" data-en="Frequently Asked Questions" data-mr="वारंवार विचारले जाणारे प्रश्न">
+            Frequently Asked Questions
+          </span>
+          <h2 class="section-title" data-en="Clear answers before your visit." data-mr="सल्ल्यापूर्वी मनातील महत्त्वाचे प्रश्न व उत्तरे.">
+            Clear answers before your visit.
+          </h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item anim-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-en="How do I book an in-clinic or online consultation?" data-mr="क्लिनिक किंवा ऑनलाईन अपॉइंटमेंट कशी बुक करावी?">
+                How do I book an in-clinic or online consultation?
+              </span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p data-en="Scroll to the Appointment Booking section below, choose Online Consultation or In-Clinic Visit, fill in your details, and submit to receive your Booking ID."
+                 data-mr="खालील अपॉइंटमेंट विभागात जाऊन ऑनलाईन सल्ला किंवा क्लिनिक भेट निवडा, माहिती भरा आणि सबमिट केल्यावर तुमचा बुकिंग आयडी मिळवा.">
+                Scroll to the Appointment Booking section below, choose Online Consultation or In-Clinic Visit, fill in your details, and submit to receive your Booking ID.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item anim-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-en="Is homeopathy suitable for children and long-standing conditions?" data-mr="लहान मुले आणि जुनाट आजारांसाठी होमिओपॅथी योग्य आहे का?">
+                Is homeopathy suitable for children and long-standing conditions?
+              </span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p data-en="Yes. Homeopathic remedies are gentle and individualised, making them commonly chosen for children, women, and chronic or recurring health concerns."
+                 data-mr="होय. होमिओपॅथिक औषधे सौम्य आणि वैयक्तिक असल्यामुळे लहान मुले, महिला तसेच जुनाट व पुन्हा होणाऱ्या तक्रारींसाठी ती मोठ्या प्रमाणावर घेतली जातात.">
+                Yes. Homeopathic remedies are gentle and individualised, making them commonly chosen for children, women, and chronic or recurring health concerns.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item anim-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-en="Can I switch the website language between English and Marathi?" data-mr="वेबसाइटची भाषा इंग्रजी आणि मराठीमध्ये बदलता येते का?">
+                Can I switch the website language between English and Marathi?
+              </span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p data-en="Yes. Click the Marathi / English button in the top navigation bar at any time to switch language across the page."
+                 data-mr="होय. वरच्या मेनूमधील 'मराठी' / 'English' बटणावर क्लिक करून तुम्ही केव्हाही भाषा बदलू शकता.">
+                Yes. Click the Marathi / English button in the top navigation bar at any time to switch language across the page.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item anim-card">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-en="Are my booking details saved in the clinic system?" data-mr="माझी अपॉइंटमेंट माहिती क्लिनिकच्या प्रणालीत जतन होते का?">
+                Are my booking details saved in the clinic system?
+              </span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p data-en="Yes. When you submit the booking form, your request is stored in the backend database and you can also send a summary via WhatsApp."
+                 data-mr="होय. तुम्ही फॉर्म सबमिट केल्यावर तुमची नोंद डेटाबेसमध्ये जतन होते आणि तुम्ही व्हॉट्सॲपवरही तपशील पाठवू शकता.">
+                Yes. When you submit the booking form, your request is stored in the backend database and you can also send a summary via WhatsApp.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Appointment Booking Section -->
+    <section id="booking" class="section section-sage">
+      <div class="container booking-grid">
+        <div class="booking-side anim-card">
+          <span class="section-kicker" data-en="Appointment Booking" data-mr="अपॉइंटमेंट नोंदणी">Appointment Booking</span>
+          <h2 class="section-title" data-en="Schedule your consultation." data-mr="तुमची अपॉइंटमेंट बुक करा.">
+            Schedule your consultation.
+          </h2>
+          <p class="section-text"
+             data-en="Complete the form to save your appointment in our clinic database and generate a Reference ID."
+             data-mr="प्रणालीत अपॉइंटमेंट जतन करण्यासाठी आणि रेफरन्स आयडी मिळवण्यासाठी खालील फॉर्म भरा.">
+            Complete the form to save your appointment in our clinic database and generate a Reference ID.
+          </p>
+
+          <div class="booking-perks">
+            <div class="perk-row">
+              <span>✦</span>
+              <span data-en="Instant Booking Reference ID upon submission" data-mr="सबमिट केल्यावर त्वरित बुकिंग रेफरन्स आयडी">Instant Booking Reference ID upon submission</span>
+            </div>
+            <div class="perk-row">
+              <span>✦</span>
+              <span data-en="Supports both Online Consultation and In-Clinic Visit" data-mr="ऑनलाईन सल्ला आणि क्लिनिक भेट दोन्ही पर्याय उपलब्ध">Supports both Online Consultation and In-Clinic Visit</span>
+            </div>
+            <div class="perk-row">
+              <span>✦</span>
+              <span data-en="Optional one-click WhatsApp confirmation message" data-mr="ऐच्छिक व्हॉट्सॲप कन्फर्मेशन मेसेज सुविधा">Optional one-click WhatsApp confirmation message</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-card anim-card">
+          <form id="bookingForm" novalidate>
+            <div class="form-group">
+              <label for="patientName" data-en="Patient Full Name *" data-mr="रुग्णाचे पूर्ण नाव *">Patient Full Name *</label>
+              <input type="text" id="patientName" name="patientName" required placeholder="Enter patient name" />
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label for="patientAge" data-en="Age *" data-mr="वय *">Age *</label>
+                <input type="number" id="patientAge" name="patientAge" min="0" max="120" required placeholder="26" />
+              </div>
+
+              <div class="form-group">
+                <label for="patientGender" data-en="Gender" data-mr="लिंग">Gender</label>
+                <select id="patientGender" name="patientGender">
+                  <option value="Female">Female / स्त्री</option>
+                  <option value="Male">Male / पुरुष</option>
+                  <option value="Other">Other / इतर</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="patientCity" data-en="City *" data-mr="शहर *">City *</label>
+                <input type="text" id="patientCity" name="patientCity" required placeholder="Sambhajinagar" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="patientPhone" data-en="WhatsApp / Phone *" data-mr="व्हॉट्सॲप / मोबाईल *">WhatsApp / Phone *</label>
+                <input type="tel" id="patientPhone" name="patientPhone" required placeholder="+91 98XXXXXXXX" />
+              </div>
+
+              <div class="form-group">
+                <label for="consultType" data-en="Consultation Mode *" data-mr="सल्ल्याचा प्रकार *">Consultation Mode *</label>
+                <select id="consultType" name="consultType" required>
+                  <option value="Online Consultation">Online Consultation</option>
+                  <option value="In-Clinic Visit">In-Clinic Visit</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="preferredDate" data-en="Preferred Date" data-mr="पसंतीची तारीख">Preferred Date</label>
+              <input type="date" id="preferredDate" name="preferredDate" />
+            </div>
+
+            <div class="form-group">
+              <label for="healthConcern" data-en="Health Concern / Symptoms *" data-mr="आरोग्य समस्या / लक्षणे *">Health Concern / Symptoms *</label>
+              <textarea id="healthConcern" name="healthConcern" rows="3" required placeholder="Briefly share your health concern..."></textarea>
+            </div>
+
+            <p id="formMessage" class="error-text hidden" role="alert"></p>
+
+            <button type="submit" id="submitBtn" class="btn btn-gold btn-block magnetic-btn" data-en="Book Appointment Now" data-mr="अपॉइंटमेंट बुक करा">
+              Book Appointment Now
+            </button>
+          </form>
+
+          <div id="bookingSuccess" class="confirmation-box hidden" aria-live="polite">
+            <span class="confirm-mark">✦</span>
+            <h3 data-en="Appointment Saved" data-mr="अपॉइंटमेंट जतन झाली आहे">Appointment Saved</h3>
+            <p data-en="Your appointment has been recorded in the Swarnashree Homoeopathy system."
+               data-mr="तुमची अपॉइंटमेंट स्वर्णश्री होमीओपॅथीच्या प्रणालीत जतन केली गेली आहे.">
+              Your appointment has been recorded in the Swarnashree Homoeopathy system.
+            </p>
+            <div class="booking-ref-box">
+              <span data-en="Booking ID" data-mr="बुकिंग आयडी">Booking ID</span>
+              <strong id="displayRef">SH-000000</strong>
+            </div>
+            <div class="confirmation-actions">
+              <a id="whatsappConfirmBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block" data-en="Send Details on WhatsApp" data-mr="व्हॉट्सॲपवर तपशील पाठवा">
+                Send Details on WhatsApp
+              </a>
+              <button type="button" id="bookAnotherBtn" class="btn btn-outline btn-block" data-en="Book Another Appointment" data-mr="दुसरी अपॉइंटमेंट बुक करा">
+                Book Another Appointment
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Contact Details with Google Maps -->
+    <!-- 10. Contact Details with Google Maps -->
+    <section id="contact" class="section section-ivory">
+      <div class="container contact-grid">
+        <div class="contact-card anim-card">
+          <span class="section-kicker" data-en="Contact &amp; Location" data-mr="संपर्क व क्लिनिक पत्ता">Contact &amp; Location</span>
+          <h2 class="section-title" data-en="Visit Swarnashree Homoeopathy" data-mr="स्वर्णश्री होमीओपॅथी क्लिनिक">
+            Visit Swarnashree Homoeopathy
+          </h2>
+
+          <div class="contact-list">
+            <div class="contact-row">
+              <strong data-en="Clinic Address" data-mr="क्लिनिक पत्ता">Clinic Address</strong>
+              <p data-en="Swarnashree Homoeopathy, Chhatrapati Sambhajinagar, Maharashtra"
+                 data-mr="स्वर्णश्री होमीओपॅथी, छत्रपती संभाजीनगर, महाराष्ट्र">
+                Swarnashree Homoeopathy, Chhatrapati Sambhajinagar, Maharashtra
+              </p>
+              <p style="margin-top: 0.45rem;">
+                <a href="https://maps.app.goo.gl/cgBjqDU8nHK5ccxJ6" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 0.5rem 1.1rem; font-size: 0.84rem;" data-en="Open in Google Maps ↗" data-mr="गुगल मॅप्सवर पत्ता पहा ↗">
+                  Open in Google Maps ↗
+                </a>
+              </p>
+            </div>
+            <div class="contact-row">
+              <strong data-en="Clinic Hours" data-mr="क्लिनिक वेळा">Clinic Hours</strong>
+              <p data-en="Mon – Sat: 10:30 AM – 2:00 PM &amp; 5:30 PM – 8:30 PM"
+                 data-mr="सोम – शनि: सकाळी १०:३० ते २:०० व सायं. ५:३० ते ८:३०">
+                Mon – Sat: 10:30 AM – 2:00 PM &amp; 5:30 PM – 8:30 PM
+              </p>
+            </div>
+            <div class="contact-row">
+              <strong data-en="Phone / Helpline" data-mr="संपर्क क्रमांक">Phone / Helpline</strong>
+              <p><a href="tel:+919309576244" class="inline-link">+91 93095 76244</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-frame anim-card">
+          <!-- Replace this iframe with Google Maps -> Share -> Embed a map for the exact pin -->
+       <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3744.938331821007!2d75.06405!3d20.178293000000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjDCsDEwJzQxLjkiTiA3NcKwMDMnNTAuNiJF!5e0!3m2!1sen!2sin!4v1795806819960!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Premium Footer with Social Media Links -->
+ <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong data-en="Swarnashree Homoeopathy" data-mr="स्वर्णश्री होमीओपॅथी">Swarnashree Homoeopathy</strong>
+        <p data-en="Dr. Pooja Gadekar (B.H.M.S., M.D. Homoeopathy) • Natural &amp; Personalised Care"
+           data-mr="डॉ. पूजा गाडेकर (B.H.M.S., M.D. Homoeopathy) • नैसर्गिक व वैयक्तिक उपचार">
+          Dr. Pooja Gadekar (B.H.M.S., M.D. Homoeopathy) • Natural &amp; Personalised Care
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#about" data-en="About" data-mr="क्लिनिकबद्दल">About</a>
+        <a href="#services" data-en="Treatments" data-mr="उपचार">Treatments</a>
+        <a href="#booking" data-en="Book Now" data-mr="अपॉइंटमेंट">Book Now</a>
+        <a href="admin.html" class="footer-admin-btn" data-en="Admin Login" data-mr="ॲडमिन लॉगिन">Admin Login</a>
+      </div>
+
+      <div class="social-links" aria-label="Social Media Links">
+        <a href="https://www.instagram.com/swarnshri_homoeopathy?lqvp=MWxueDBqZ3V1bTluag==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://wa.me/919309576244" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom footer-legal-row">
+      <span data-en="© 2026 Swarnashree Homoeopathy. All rights reserved." data-mr="© २०२६ स्वर्णश्री होमीओपॅथी. सर्व हक्क राखीव.">
+        © 2026 Swarnashree Homoeopathy. All rights reserved.
+      </span>
+      <div class="legal-links">
+        <button type="button" class="legal-trigger" data-modal="disclaimerModal" data-en="Medical Disclaimer" data-mr="वैद्यकीय अस्वीकरण">Medical Disclaimer</button>
+        <button type="button" class="legal-trigger" data-modal="privacyModal" data-en="Privacy Policy" data-mr="गोपनीयता धोरण">Privacy Policy</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Medical Disclaimer Modal -->
+  <div id="disclaimerModal" class="legal-modal hidden" role="dialog" aria-modal="true" aria-labelledby="disclaimerTitle">
+    <div class="legal-modal-card">
+      <button type="button" class="modal-close" aria-label="Close">×</button>
+      <h3 id="disclaimerTitle" data-en="Medical Disclaimer" data-mr="वैद्यकीय अस्वीकरण">Medical Disclaimer</h3>
+      <p data-en="Information on this website is for general educational and appointment-scheduling purposes only and does not constitute emergency medical advice or a substitute for an in-person clinical evaluation."
+         data-mr="या वेबसाइटवरील माहिती केवळ सामान्य जनजागृती आणि अपॉइंटमेंट नोंदणीसाठी आहे. ही आपत्कालीन वैद्यकीय सल्ल्याचा पर्याय नाही.">
+        Information on this website is for general educational and appointment-scheduling purposes only and does not constitute emergency medical advice or a substitute for an in-person clinical evaluation.
+      </p>
+      <p data-en="In case of a medical emergency, severe symptoms, or acute distress, please contact your nearest hospital or emergency services immediately."
+         data-mr="कोणत्याही आपत्कालीन परिस्थितीत कृपया त्वरित जवळच्या रुग्णालयाशी किंवा आपत्कालीन सेवेशी संपर्क साधा.">
+        In case of a medical emergency, severe symptoms, or acute distress, please contact your nearest hospital or emergency services immediately.
+      </p>
+    </div>
+  </div>
+
+  <!-- Privacy Policy Modal -->
+  <div id="privacyModal" class="legal-modal hidden" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="legal-modal-card">
+      <button type="button" class="modal-close" aria-label="Close">×</button>
+      <h3 id="privacyTitle" data-en="Privacy Policy" data-mr="गोपनीयता धोरण">Privacy Policy</h3>
+      <p data-en="Swarnashree Homoeopathy collects only the details you voluntarily submit (name, age, contact number, city, and health concern) strictly for scheduling and conducting your consultation with Dr. Pooja Gadekar."
+         data-mr="स्वर्णश्री होमीओपॅथी केवळ तुम्ही स्वेच्छेने दिलेली माहिती (नाव, वय, संपर्क क्रमांक, शहर आणि तक्रार) डॉ. पूजा गाडेकर यांच्यासोबत अपॉइंटमेंट व सल्ल्यासाठी वापरते.">
+        Swarnashree Homoeopathy collects only the details you voluntarily submit (name, age, contact number, city, and health concern) strictly for scheduling and conducting your consultation with Dr. Pooja Gadekar.
+      </p>
+      <p data-en="Your appointment records are stored securely in our clinic database and are never sold or shared with third-party advertisers. You may request deletion of your booking record at any time by contacting +91 93095 76244."
+         data-mr="तुमची माहिती क्लिनिकच्या सुरक्षित डेटाबेसमध्ये जतन केली जाते आणि ती कोणत्याही तृतीय पक्षासोबत शेअर केली जात नाही. माहिती काढून टाकण्यासाठी +91 93095 76244 वर संपर्क साधा.">
+        Your appointment records are stored securely in our clinic database and are never sold or shared with third-party advertisers. You may request deletion of your booking record at any time by contacting +91 93095 76244.
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
